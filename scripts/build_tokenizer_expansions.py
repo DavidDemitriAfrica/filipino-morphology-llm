@@ -13,14 +13,12 @@ Examples:
     python scripts/build_tokenizer_expansions.py google/gemma-3-1b-pt
     python scripts/build_tokenizer_expansions.py meta-llama/Llama-3.2-1B
 """
-from setup_paths import setup_project_paths
-setup_project_paths()
-
 import sys
 import os
 from pathlib import Path
 
 # Add src to path
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from transformers import AutoTokenizer
 from tokenization import StochastokProcessor, MorphologyAwarePatokProcessor

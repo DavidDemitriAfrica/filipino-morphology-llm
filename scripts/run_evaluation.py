@@ -5,9 +5,6 @@ Benchmarks: CUTE, LangGame, PACUTE
 Models: GPT2, Gemma, Llama, Qwen, GPT-OSS (PT and IT versions)
 Setting: MCQ using log probabilities, reporting F1, precision, recall, accuracy
 """
-from setup_paths import setup_project_paths
-setup_project_paths()
-
 import argparse
 import json
 import os
@@ -22,6 +19,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 from tqdm import tqdm
 
 # Add src to path
+sys.path.insert(0, str(Path(__file__).parent.parent / 'src'))
 
 from evaluation.loaders import load_benchmark
 
