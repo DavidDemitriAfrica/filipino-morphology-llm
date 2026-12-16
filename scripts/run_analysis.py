@@ -23,14 +23,12 @@ Usage:
     # Visualizations
     python scripts/run_analysis.py visualize results_dir/ --output plots/
 """
-from setup_paths import setup_project_paths
-setup_project_paths()
-
 import sys
 import argparse
 from pathlib import Path
 
 # Add src to path
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 def run_tokenization_simple(args):
     """Run simple tokenization analysis."""
